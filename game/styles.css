@@ -1,0 +1,361 @@
+/* styles.css — DUALITY page shell: masthead, HUD chips, stage, controls. */
+
+:root {
+  --bg: #0a0e1a;
+  --panel: #0e1526;
+  --panel-edge: rgba(120, 150, 220, 0.22);
+  --ink: #e5ecf9;
+  --ink-dim: #8fa3c8;
+  --cyan: #22d3ee;
+  --magenta: #f472b6;
+  --gold: #fbbf24;
+  --green: #34d399;
+  --rose: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 480px at 22% -60px, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(900px 480px at 82% -60px, rgba(244, 114, 182, 0.1), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 20px 28px;
+}
+
+.masthead {
+  text-align: center;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: 0.14em;
+  font-weight: 900;
+}
+
+.cyan {
+  color: var(--cyan);
+}
+
+.magenta {
+  color: var(--magenta);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.tagline {
+  margin: 2px 0 8px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+.premise {
+  margin: 0 auto;
+  max-width: 880px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0 6px;
+}
+
+.chip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  padding: 7px 12px;
+  min-height: 36px;
+}
+
+.chip-label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.chip-value {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chip .mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.chip .dim {
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+.chip-key {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.chip-phase {
+  border-color: rgba(251, 113, 133, 0.5);
+  color: var(--rose);
+  font-weight: 700;
+  font-size: 13px;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hint {
+  text-align: center;
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: var(--ink-dim);
+  min-height: 20px;
+}
+
+.stage {
+  position: relative;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  background: var(--bg);
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 9, 18, 0.55);
+  border-radius: 14px;
+}
+
+.overlay-card {
+  background: rgba(14, 21, 38, 0.96);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 16px;
+  padding: 22px 30px;
+  text-align: center;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  min-width: 340px;
+}
+
+.overlay-card h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+}
+
+.win-stars {
+  margin: 0 0 12px;
+  font-size: 34px;
+  letter-spacing: 0.2em;
+}
+
+.win-stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 18px;
+  justify-content: center;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.win-stats dt {
+  color: var(--ink-dim);
+  text-align: right;
+}
+
+.win-stats dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+button,
+select {
+  background: #16223e;
+  color: var(--ink);
+  border: 1px solid var(--panel-edge);
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover,
+select:hover {
+  border-color: rgba(120, 150, 220, 0.55);
+  background: #1b2a4a;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #0e7490, #be185d);
+  border-color: transparent;
+}
+
+.controls {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 6px;
+}
+
+.dpad button {
+  font-size: 17px;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.control-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.control-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.select-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.keys {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px 22px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+
+.legend strong {
+  color: var(--ink);
+}
+
+.swatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+
+.swatch-exit {
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+.swatch-key {
+  background: #fde68a;
+  transform: rotate(45deg) scale(0.8);
+}
+
+.swatch-door {
+  border: 2px solid var(--gold);
+  background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(251, 191, 36, 0.5) 3px 5px);
+}
+
+.swatch-portal {
+  border: 2px solid #a78bfa;
+  border-radius: 50%;
+  border-top-color: transparent;
+}
+
+.swatch-oneway {
+  color: var(--ink);
+  font-weight: 800;
+  text-align: center;
+  line-height: 15px;
+}
+
+.swatch-phase {
+  background: rgba(251, 113, 133, 0.8);
+}
+
+.swatch-shard {
+  background: #a5f3fc;
+  transform: rotate(45deg) scale(0.7);
+}
+
+.swatch-map {
+  background: linear-gradient(135deg, #2c4470 50%, #0c1220 50%);
+}
+
+.foot {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}

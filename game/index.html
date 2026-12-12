@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DUALITY — Two Souls, One Labyrinth</title>
+    <meta
+      name="description"
+      content="A dual-soul maze game: one input moves two souls through two different labyrinths. Park both on their exits, beat par, light the map."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <h1><span class="cyan">DUAL</span><span class="magenta">ITY</span></h1>
+        <p class="tagline">One mind. Two souls. One labyrinth.</p>
+        <p class="premise">
+          Every input moves <strong class="cyan">both souls at once</strong> — the cyan soul in the
+          left labyrinth, the magenta soul in the right. The walls differ, so one move sends them
+          down different paths. Park each soul on its own <strong class="gold">EXIT</strong> to
+          clear the level.
+        </p>
+      </header>
+
+      <section class="hud" aria-label="Run status">
+        <div class="chip chip-wide">
+          <span class="chip-label">Level</span>
+          <span class="chip-value" id="hud-level">1 · Two First Steps</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Time</span>
+          <span class="chip-value mono" id="hud-time">00:00.0</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Moves</span>
+          <span class="chip-value mono"><span id="hud-moves">0</span><span class="dim"> / par </span><span id="hud-par">0</span></span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Shards</span>
+          <span class="chip-value mono" id="hud-shards">0/0</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Map lit</span>
+          <span class="chip-value mono" id="hud-explored">0%</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Stars</span>
+          <span class="chip-value gold" id="hud-stars">★★★</span>
+        </div>
+        <div class="chip chip-key hidden" id="hud-key">
+          <span class="chip-value gold">◆ KEY HELD</span>
+        </div>
+        <div class="chip chip-phase hidden" id="hud-phase">PHASE SOLID ●○○○</div>
+      </section>
+
+      <p class="hint" id="level-hint"></p>
+
+      <div class="stage">
+        <canvas id="game" width="1160" height="560" aria-label="DUALITY game board"></canvas>
+
+        <div class="overlay hidden" id="win-overlay" role="dialog" aria-label="Level clear">
+          <div class="overlay-card">
+            <h2>Level Clear</h2>
+            <p class="win-stars gold" id="win-stars">★★★</p>
+            <dl class="win-stats" id="win-stats"></dl>
+            <div class="overlay-actions">
+              <button type="button" id="btn-next" class="primary">Next level →</button>
+              <button type="button" id="btn-replay">Replay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="controls">
+        <div class="dpad" id="dpad" aria-label="Direction pad">
+          <span></span>
+          <button type="button" data-dir="up" aria-label="Move up">▲</button>
+          <span></span>
+          <button type="button" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" data-dir="down" aria-label="Move down">▼</button>
+          <button type="button" data-dir="right" aria-label="Move right">▶</button>
+        </div>
+
+        <div class="control-stack">
+          <div class="control-row">
+            <label class="select-label" for="level-select">Level</label>
+            <select id="level-select"></select>
+            <button type="button" id="btn-endless">Endless ∞</button>
+          </div>
+          <div class="control-row">
+            <button type="button" id="btn-undo">Undo (Z) · +3</button>
+            <button type="button" id="btn-restart">Restart (R)</button>
+            <button type="button" id="btn-sound">Sound: On</button>
+          </div>
+          <p class="keys">
+            <strong>Arrows / WASD</strong> move both souls · <strong>Z</strong> undo (+3 moves) ·
+            <strong>R</strong> restart · <strong>M</strong> mute · swipe or D-pad works too.
+            Match <strong>par</strong> for 3 stars — every wrong turn costs.
+          </p>
+        </div>
+      </section>
+
+      <section class="legend" aria-label="Labyrinth legend">
+        <div><span class="swatch swatch-exit"></span><strong>EXIT</strong> — park the soul here; a parked soul waits while its twin finishes.</div>
+        <div><span class="swatch swatch-key"></span><strong>Key</strong> — either soul may take it; it opens every door for both.</div>
+        <div><span class="swatch swatch-door"></span><strong>Door</strong> — barred until the key is held.</div>
+        <div><span class="swatch swatch-portal"></span><strong>Portal</strong> — the souls trade places across the labyrinth.</div>
+        <div><span class="swatch swatch-oneway">››</span><strong>One-way gate</strong> — enter only along the chevrons.</div>
+        <div><span class="swatch swatch-phase"></span><strong>Phase wall</strong> — solid for two moves, open for two. Watch the beat.</div>
+        <div><span class="swatch swatch-shard"></span><strong>Echo shard</strong> — optional collectible in the side corridors.</div>
+        <div><span class="swatch swatch-map"></span><strong>Map</strong> — corridors light up around each soul as you explore.</div>
+      </section>
+
+      <footer class="foot">
+        <p>
+          8 handcrafted levels, one mechanic at a time, plus a seeded endless mode whose
+          labyrinths are proven solvable by a joint-state solver before you ever see them.
+          Runs fully offline — no network, no assets, just two souls and your one input.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
